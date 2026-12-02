@@ -480,7 +480,10 @@ var CONFIG = {
     '4. 얼마나 자주, 한 번에 몇 건쯤 처리하는지:'
   ].join('\n')
 };
-var href = 'mailto:' + CONFIG.EMAIL + '?subject=' + encodeURIComponent(CONFIG.SUBJECT) + '&body=' + encodeURIComponent(CONFIG.BODY);
+// 주소 뒤에 ?from=profile 처럼 붙여 두면 신청 메일 끝에 유입 경로가 한 줄 적힌다.
+var from = (new URLSearchParams(location.search).get('from') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 24);
+var body = CONFIG.BODY + (from ? '\n\n(유입 경로: ' + from + ')' : '');
+var href = 'mailto:' + CONFIG.EMAIL + '?subject=' + encodeURIComponent(CONFIG.SUBJECT) + '&body=' + encodeURIComponent(body);
 document.querySelectorAll('[data-mail]').forEach(function(a){ a.href = href; });
 document.querySelectorAll('[data-addr]').forEach(function(el){ el.textContent = CONFIG.EMAIL; });
 document.querySelectorAll('[data-copy]').forEach(function(btn){
