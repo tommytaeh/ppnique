@@ -1,0 +1,99 @@
+<!-- 생성 파일: ../landing-build/build.py에서 고친다. 고객사 이름·도메인·제품명·내부 수치는 쓰지 않는다. -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일일 플랫폼별 매출 보고 자동화 | 쁘니크 포트폴리오</title>
+<meta name="description" content="판매 채널마다 관리자 화면에 들어가 매출을 옮겨 적고 엑셀로 합치는 일이 매일 반복됐습니다.">
+<link rel="icon" type="image/png" href="../assets/ppnique.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/ppnique.png" alt="" width="32" height="32">쁘니크<em>.</em></a>
+    <nav aria-label="주요 메뉴">
+      <a href="../index.html#services">서비스</a>
+      <a href="../portfolio.html" aria-current="page">포트폴리오</a>
+      <a href="../index.html#steps">진행 방식</a>
+      <a class="pill" href="../index.html#apply">무료 진단 신청</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <a class="back" href="../portfolio.html">← 포트폴리오</a>
+  <section class="casehead">
+    <p class="cat">AX · 매출 보고 자동화</p>
+    <h1>일일 플랫폼별 매출 보고 자동화</h1>
+    <span class="client">식품·음료 제조·유통 기업 · 연 매출 약 40억 원 · 직원 약 45명</span>
+  </section>
+  <div class="hero-shot warm"><video class="main" src="../assets/work/video/sales.mp4" poster="../assets/work/video/sales.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="채널 화면에서 읽은 숫자 → 매출 시트 → 일간·주간·월간 대시보드 → 승인 후 메일 → 직원용 대시보드 (가상의 회사와 합성 데이터, 금액은 가렸습니다)"></video></div>
+  <p class="shot-cap">채널 화면에서 읽은 숫자 → 매출 시트 → 일간·주간·월간 대시보드 → 승인 후 메일 → 직원용 대시보드 (가상의 회사와 합성 데이터, 금액은 가렸습니다)</p>
+  <section class="duo">
+    <div><h2>처음 상황</h2><p>네이버 스마트스토어, 자사몰, 쿠팡, 카카오, 토스쇼핑, 홈쇼핑 파트너센터까지 채널마다 매출을 보는 화면과 기준이 달랐습니다. 어떤 곳은 VAT를 포함한 금액이고, 어떤 곳은 공급가였습니다.</p></div>
+    <div><h2>쁘니크가 한 일</h2><p>각 판매 채널의 일별 매출 데이터를 수동 취합 없이 자동 수집·정리해 매일 보고 형태로 전달</p></div>
+  </section>
+</div>
+<section class="block dark outcome">
+  <div class="wrap">
+    <p class="kick">OUTCOME</p>
+    <h2>달라진 점</h2>
+    <p class="txt">출근 전에 채널별 매출과 합계가 한 장으로 정리돼 있습니다. 담당자는 채널을 돌며 숫자를 옮기는 대신 보고서를 확인하고, 일간·주간·월간 흐름은 대시보드에서 봅니다.</p>
+    <div class="stats"><div class="stat"><b>6개 채널</b><span>집계 기준을 하나로 통일</span></div><div class="stat"><b>매일 1장</b><span>채널별 매출과 합계 보고</span></div></div>
+  </div>
+</section>
+<section class="wrap">
+  <div class="story">
+    <div><p class="kick">PROCESS</p><h2>진행 과정</h2></div>
+    <div class="items"><div><h3>집계 기준 정하기</h3><p>채널마다 어떤 화면의 어떤 숫자를 쓸지, VAT가 포함된 금액은 어떻게 순매출로 바꿀지 담당자와 먼저 정했습니다. 공급가 기준인 채널은 보고서에 따로 표시합니다.</p></div><div><h3>수집과 보고</h3><p>정한 기준대로 채널별 숫자를 모아 하나의 보고서로 합칩니다. 지금은 같은 방식을 다른 회사에도 설정 파일만 바꿔 쓸 수 있도록 표준 키트로 만들어 두었습니다.</p></div><div><h3>대시보드와 공유</h3><p>매일 아침 정해진 시각에 자동으로 수집해 매출 대시보드를 갱신합니다. 전일·지난주 같은 요일·전월 같은 기간과 비교하고, 이번 달 속도로 월말 매출을 예상합니다. 직원용 화면은 회사 Google 계정으로 로그인해야 열리고, 데이터는 고객사 Google 드라이브 안에만 둡니다.</p></div><div><h3>보안 원칙</h3><p>쁘니크는 고객사 비밀번호를 받지 않습니다. 로그인은 담당자가 직접 하고, 보고는 담당자가 확인한 뒤 나갑니다.</p></div></div>
+  </div>
+</section>
+
+<section class="block soft">
+  <div class="wrap">
+    <p class="kick">TOOLS</p>
+    <h2>사용한 도구</h2>
+    <ul class="tools"><li>Claude Code</li><li>Aside CLI</li><li>Python</li><li>Google Apps Script</li></ul>
+    <p class="disclaim">화면과 영상의 숫자는 모두 예시(샘플) 데이터이며, 금액은 가렸습니다.</p>
+  </div>
+</section>
+<section class="related">
+  <div class="wrap">
+    <p class="kick">MORE</p>
+    <h2>같은 회사와 함께한 다른 작업</h2>
+    <div class="grid">
+<a class="card" data-group="ax" href="../work/erp-excel.html">
+  <div class="thumb"><img class="shot" src="../assets/work/video/erp.jpg" alt="" loading="lazy"><span class="play">▶ 시연 영상</span></div>
+  <span class="cat">AX · ERP·엑셀 자동화</span>
+  <h3>ERP · 엑셀 반복 업무 자동화</h3>
+  <p>현업 담당자가 매일 ERP에 옮겨 적고 엑셀을 취합하는 일에 시간을 쓰고 있었습니다.</p>
+  <span class="more">사례 자세히 보기</span>
+</a>
+<a class="card" data-group="ax" href="../work/ai-education.html">
+  <div class="thumb warm"><img class="shot contain" src="../assets/work/lecture-slide.jpg" alt="" loading="lazy"></div>
+  <span class="cat">AX · 교육 · 업무 환경 세팅</span>
+  <h3>전 직원 실무 AI 교육과 AI 업무 환경 세팅</h3>
+  <p>AI를 써 보라고 해도 직원마다 어디서부터 시작할지 몰라 업무에 붙지 않았습니다.</p>
+  <span class="more">사례 자세히 보기</span>
+</a>
+    </div>
+  </div>
+</section>
+<section class="wrap"><div class="cta-band"><div><h2>비슷한 일이 반복되고 있다면</h2><p>15분 화상 진단으로 자동화할 수 있는 부분부터 짚어 드립니다.</p></div><a class="pill red" href="../index.html?pick=1#apply">무료 진단 신청</a></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="info"><span>쁘니크</span><span>사업자등록번호 464-08-02644</span><span>문의 <span data-addr></span></span></div>
+    <span class="cr">© 2026 ppnique</span>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
