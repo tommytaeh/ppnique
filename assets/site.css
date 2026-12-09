@@ -222,6 +222,8 @@ h2{font-weight:800;font-size:clamp(28px,3.6vw,42px);line-height:1.28}
 .cta .pill{padding:17px 34px;font-size:17px}
 .cta .fine{margin-top:16px;font-size:14.5px;color:var(--sub);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px}
 .cta .fine b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+.cta .fine.sub{font-size:13.5px}
+.cta .fine.sub a{font-weight:600;color:var(--ink);text-underline-offset:3px}
 .copy{font:inherit;font-size:13px;font-weight:600;background:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--ink)}
 .copy:hover{background:var(--ink);color:#fff}
 .flash{animation:flash 1.2s ease}

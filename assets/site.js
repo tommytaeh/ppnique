@@ -25,6 +25,16 @@
     var body = (picked.length ? '체크한 항목:\n' + picked.join('\n') + '\n\n' : '') + CONFIG.BODY + (from ? '\n\n(유입 경로: ' + from + ')' : '');
     var href = 'mailto:' + CONFIG.EMAIL + '?subject=' + encodeURIComponent(CONFIG.SUBJECT) + '&body=' + encodeURIComponent(body);
     document.querySelectorAll('[data-mail]').forEach(function(a){ a.href = href; });
+    // 자가 진단 버튼: 유입 경로(from)를 이어 붙이고, 진단 섹션 버튼에는 체크한 항목 번호(pick)도 붙인다
+    var nums = picks().map(function(c, i){ return c.checked ? i + 1 : 0; }).filter(Boolean).join(',');
+    document.querySelectorAll('a[data-check]').forEach(function(a){
+      var base = a.getAttribute('data-base') || a.getAttribute('href');
+      a.setAttribute('data-base', base);
+      var u = new URL(base, location.href);
+      if (from) u.searchParams.set('from', from);
+      if (a.hasAttribute('data-with-picks')) { if (nums) u.searchParams.set('pick', nums); else u.searchParams.delete('pick'); }
+      a.href = u.toString();
+    });
   }
   function check(n){
     var box = picks()[n - 1];

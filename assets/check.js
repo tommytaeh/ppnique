@@ -17,6 +17,11 @@
   var params = new URLSearchParams(location.search);
   var from = (params.get('from') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 24);
   if (!from) { try { from = sessionStorage.getItem('from') || ''; } catch (e) {} }
+  // 랜딩의 어느 버튼으로 들어왔는지(cta)와 랜딩에서 체크한 항목(pick)
+  var cta = (params.get('cta') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 24);
+  var PICK_LABELS = { 1: '일일 플랫폼별 매출 취합·보고', 2: 'ERP · 엑셀 반복 수작업', 3: '직원 대상 실무 AI 교육', 4: '인플루언서 시딩 · 릴스 제작' };
+  var picked = (params.get('pick') || '').split(',').filter(function(n, i, a){ return PICK_LABELS[n] && a.indexOf(n) === i; })
+    .map(function(n){ return PICK_LABELS[n]; });
 
   // 문항. opts: [보기, 점수, 결과에 보여 줄 신호(점수가 있을 때만)]
   var QUESTIONS = [
@@ -232,7 +237,7 @@
       url: f.url.value.trim(), memo: f.memo.value.trim(),
       type: T.name, visibility: R.v, dependence: R.h,
       channels: R.ch ? R.ch.label : '', revenue: R.rev ? R.rev.label : '', team: R.team ? R.team.label : '',
-      next: R.next ? R.next.label : '', fit: R.fit ? '적합' : '확인 필요', from: from || '', answers: all.join('\n')
+      next: R.next ? R.next.label : '', fit: R.fit ? '적합' : '확인 필요', from: from || '', cta: cta || '', picks: picked.join(', '), answers: all.join('\n')
     };
   }
 
@@ -242,8 +247,8 @@
       '브랜드: ' + d.brand, '담당자: ' + d.name, '연락처: ' + d.contact,
       '자사몰: ' + (d.url || '-'), '급한 일: ' + (d.memo || '-'), '',
       '진단 유형: ' + d.type + ' (숫자 ' + d.visibility + '/6, 업무 ' + d.dependence + '/6)',
-      '고객 적합: ' + d.fit, '', '응답 전체:', d.answers,
-      d.from ? '\n(유입 경로: ' + d.from + ')' : ''
+      '고객 적합: ' + d.fit, d.picks ? '랜딩에서 체크한 항목: ' + d.picks : '', '', '응답 전체:', d.answers,
+      (d.from || d.cta) ? '\n(유입 경로: ' + (d.from || '-') + ' / 진입 버튼: ' + (d.cta || '-') + ')' : ''
     ].join('\n');
     return 'mailto:' + CONFIG.EMAIL + '?subject=' + encodeURIComponent('[2분 진단 신청] ' + d.brand) + '&body=' + encodeURIComponent(body);
   }
@@ -314,7 +319,7 @@
 
   // ---------- 시작 ----------
   var startBtn = stage.querySelector('[data-start]');
-  if (startBtn) startBtn.addEventListener('click', function(){ track('quiz_start', { from: from }); renderQuestion(); });
+  if (startBtn) startBtn.addEventListener('click', function(){ track('quiz_start', { from: from, cta: cta }); renderQuestion(); });
   stage.addEventListener('click', function(e){
     var o = e.target.closest('[data-opt]');
     if (o) { choose(parseInt(o.getAttribute('data-opt'), 10)); return; }

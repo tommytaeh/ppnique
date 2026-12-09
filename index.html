@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261209">
 </head>
 <body>
 <header class="top">
@@ -25,7 +25,7 @@
       <a href="index.html#services">서비스</a>
       <a href="portfolio.html">포트폴리오</a>
       <a href="index.html#steps">진행 방식</a>
-      <a class="pill" href="index.html#apply">무료 진단 신청</a>
+      <a class="pill" href="check.html?cta=nav" data-check>2분 자가 진단</a>
     </nav>
   </div>
 </header>
@@ -39,7 +39,7 @@
       <p class="lead">매출 보고, ERP와 엑셀 업무, 인플루언서 조사, 릴스 제작을 자동화합니다. 직원이 AI를 직접 쓸 수 있도록 교육까지 맡습니다.</p>
       <p class="proof"><b>연 매출 약 40억 원, 직원 약 45명</b> 규모 기업에서 지금 운영하고 있는 방식입니다.</p>
       <div class="acts">
-        <a class="pill red" href="#apply">무료 진단 신청</a>
+        <a class="pill red" href="check.html?cta=hero" data-check>2분 자가 진단 시작</a>
         <a class="pill line" href="portfolio.html">포트폴리오 보기</a>
       </div>
     </div>
@@ -149,10 +149,10 @@
 <section class="block" id="steps">
   <div class="wrap">
     <p class="kick">진행 방식</p>
-    <h2>메일 한 통으로 시작합니다</h2>
+    <h2>2분 자가 진단으로 시작합니다</h2>
     <ol class="path">
-      <li><span class="no">01</span><h3>무료 진단 신청</h3><p>체크한 항목과 함께 메일로 보내 주세요.</p></li>
-      <li><span class="no">02</span><h3>15분 화상 진단</h3><p>지금 업무 흐름을 듣고 자동화할 수 있는 부분을 짚어 드립니다. 진단 비용은 받지 않습니다.</p></li>
+      <li><span class="no">01</span><h3>2분 자가 진단</h3><p>질문 10개에 답하면 운영 유형과 먼저 손댈 곳이 바로 나옵니다.</p></li>
+      <li><span class="no">02</span><h3>15분 화상 진단</h3><p>진단 결과와 함께 신청하시면 지금 업무 흐름을 듣고 자동화할 수 있는 부분을 짚어 드립니다. 진단 비용은 받지 않습니다.</p></li>
       <li><span class="no">03</span><h3>범위와 견적</h3><p>결과물, 기간, 금액을 견적서로 정리해 보내 드립니다.</p></li>
       <li><span class="no">04</span><h3>7~14일 구축</h3><p>필요하면 방문해 세팅하고, 중간에 한 번 시연합니다.</p></li>
       <li><span class="no">05</span><h3>인계와 안정화</h3><p>매뉴얼과 사용 교육을 남기고, 30일 동안 무상으로 고칩니다.</p></li>
@@ -176,7 +176,7 @@
   <div class="wrap">
     <p class="kick">무료 진단</p>
     <h2>우리 회사에서 가장 급한 자동화는?</h2>
-    <p class="intro">해당되는 항목을 체크해 보신 뒤 아래 버튼으로 바로 진단을 요청해 보세요.</p>
+    <p class="intro">해당되는 항목을 체크한 뒤 2분 자가 진단으로 넘어가세요. 체크한 항목은 진단 결과와 함께 전달됩니다.</p>
     <div class="picks" role="group" aria-label="급한 자동화 선택">
       <label class="pick"><input type="checkbox" value="일일 플랫폼별 매출 취합·보고"><span><b>일일 플랫폼별 매출 취합·보고</b><small>스마트스토어·쿠팡·자사몰 매출을 매일 엑셀로 합치고 있다</small></span></label>
       <label class="pick"><input type="checkbox" value="ERP · 엑셀 반복 수작업"><span><b>ERP · 엑셀 반복 수작업</b><small>발주·재고·정산 데이터를 손으로 옮겨 적고 있다</small></span></label>
@@ -184,9 +184,9 @@
       <label class="pick"><input type="checkbox" value="인플루언서 시딩 · 릴스 제작"><span><b>인플루언서 시딩 · 릴스 제작</b><small>마케팅 리서치와 숏폼 제작에 인력이 과하게 투입된다</small></span></label>
     </div>
     <div class="cta">
-      <a class="pill red" data-mail href="#">무료 진단 요청하기</a>
-      <p class="fine">체크한 항목에 맞춰 15분 무료 구조 진단을 진행해 드립니다.</p>
-      <p class="fine"><b data-addr></b><button class="copy" type="button" data-copy>주소 복사</button></p>
+      <a class="pill red" href="check.html?cta=apply" data-check data-with-picks>2분 자가 진단 시작하기</a>
+      <p class="fine">진단 결과를 보신 뒤 15분 무료 구조 진단을 신청하실 수 있습니다.</p>
+      <p class="fine sub">진단 없이 바로 문의하시려면 <a data-mail href="#">메일로 문의하기</a><b data-addr></b><button class="copy" type="button" data-copy>주소 복사</button></p>
     </div>
   </div>
 </section>
@@ -197,6 +197,6 @@
     <span class="cr">© 2026 ppnique</span>
   </div>
 </footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261209"></script>
 </body>
 </html>
