@@ -63,6 +63,7 @@
 .qz-lead-sec h2{font-size:clamp(22px,3vw,30px)}
 .qz-sub{margin-top:12px;color:var(--sub)}
 .qz-form{display:grid;gap:16px;margin-top:28px}
+.qz-form[hidden]{display:none}
 .qz-form label{display:grid;gap:6px;font-weight:700;font-size:15px}
 .qz-form .lab{display:block}
 .qz-form .req,.qz-form .opt{font-style:normal;font-weight:500;font-size:12.5px;margin-left:6px}
