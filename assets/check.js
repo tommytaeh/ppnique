@@ -5,7 +5,7 @@
 (function(){
   var CONFIG = {
     EMAIL: 'tommytae9697@gmail.com',
-    LEAD_ENDPOINT: ''
+    LEAD_ENDPOINT: 'https://script.google.com/macros/s/AKfycbxIdo1kW92IGCW0-Cu-i7iplpwHFHe1uLI-MPJ_3YCDsBIFPSVBKu43o-sfp5YbvNWhyw/exec'
   };
 
   var stage = document.getElementById('qz-stage');
